@@ -909,7 +909,7 @@ impl std::borrow::Borrow<str> for SmartStr {
 impl std::borrow::Borrow<OsStr> for SmartStr {
     #[inline(always)]
     fn borrow(&self) -> &OsStr {
-        self.as_str().borrow()
+        self.as_str().as_ref()
     }
 }
 
