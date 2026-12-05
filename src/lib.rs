@@ -1,10 +1,12 @@
-use core::{
-    alloc::Layout,
-    mem::{ManuallyDrop, transmute},
+use std::{
+    alloc::{self, Layout},
+    mem::{ManuallyDrop, transmute, offset_of},
     ptr::{self, NonNull},
-    slice,
+    rc::Rc,
+    slice::{self, SliceIndex},
+    ffi::{OsStr, OsString},
+    sync::Arc,
 };
-use std::{alloc, mem::offset_of, rc::Rc, slice::SliceIndex, sync::Arc};
 
 /// Puts `value` into ManuallyDrop<T> so that it can be forgotten, but also
 /// so that fields can be accessed after forgetting.
@@ -883,6 +885,13 @@ impl std::ops::Deref for SmartStr {
     }
 }
 
+impl AsRef<OsStr> for SmartStr {
+    #[inline(always)]
+    fn as_ref(&self) -> &OsStr {
+        self.as_str().as_ref()
+    }
+}
+
 impl AsRef<str> for SmartStr {
     #[inline(always)]
     fn as_ref(&self) -> &str {
@@ -894,6 +903,13 @@ impl std::borrow::Borrow<str> for SmartStr {
     #[inline(always)]
     fn borrow(&self) -> &str {
         self.as_str()
+    }
+}
+
+impl std::borrow::Borrow<OsStr> for SmartStr {
+    #[inline(always)]
+    fn borrow(&self) -> &OsStr {
+        self.as_str().borrow()
     }
 }
 
@@ -1028,6 +1044,13 @@ impl From<Arc<str>> for SmartStr {
 impl From<Rc<str>> for SmartStr {
     fn from(value: Rc<str>) -> Self {
         Self::from_rc(value).expect("String was too long.")
+    }
+}
+
+impl Into<OsString> for SmartStr {
+    #[inline]
+    fn into(self) -> OsString {
+        OsString::from(self.as_str())
     }
 }
 

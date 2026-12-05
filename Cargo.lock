@@ -63,7 +63,7 @@ dependencies = [
 
 [[package]]
 name = "smartstr"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "isit",
  "paste",
