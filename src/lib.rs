@@ -243,10 +243,14 @@ impl StorageType {
 /// Flags for the [Indirect] storage type.
 /// 
 /// # Flags
-/// 
-/// | Flag                | Purpose                                      |
-/// |:--------------------|:---------------------------------------------|
-/// | IndirectFlags::LEAK | Leak the heap memory held by the [SmartStr]. |
+///
+/// ```text 
+/// ╔─────────────────────┬────────────────────────────────────────────╗
+/// │ Flag                │ Purpose                                    │
+/// ╞═════════════════════╪════════════════════════════════════════════╡
+/// │ IndirectFlags::LEAK │ Leak the heap memory held by the SmartStr. │
+/// ╚─────────────────────┴────────────────────────────────────────────╝
+/// ```
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy)]
 pub struct IndirectFlags(u16);
